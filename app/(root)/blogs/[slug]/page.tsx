@@ -7,8 +7,6 @@ import Script from "next/script";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
-import DOMPurify from "isomorphic-dompurify";
-
 import { AnimatedSection } from "@/components/common/animated-section";
 import { AnimatedText } from "@/components/common/animated-text";
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
@@ -22,12 +20,7 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const revalidate = 60; // Revalidate every 60 seconds
-
-export async function generateStaticParams() {
-  const { data } = await supabase.from('blogs').select('slug').eq('published', true);
-  return (data || []).map((blog) => ({ slug: blog.slug }));
-}
+export const dynamic = "force-dynamic";
 
 async function getPostFromSupabase(slug: string) {
   const { data, error } = await supabase
@@ -44,12 +37,9 @@ async function getPostFromSupabase(slug: string) {
     .use(remarkHtml, { sanitize: false })
     .process(data.content);
 
-  const rawHtml = processed.toString();
-  const cleanHtml = DOMPurify.sanitize(rawHtml);
-
   return {
     ...data,
-    contentHtml: cleanHtml
+    contentHtml: processed.toString()
   };
 }
 
