@@ -1,80 +1,54 @@
-# Portfolio Website Navigation Overview
+# Portfolio Website Overview & Navigation
 
-This document outlines the navigation structure of the portfolio website [https://nbarkiya.xyz/](https://nbarkiya.xyz/), detailing each page and its primary sections to facilitate understanding and interaction.
+This document outlines the architecture, page structure, and navigation of Zunaid Mullick's developer portfolio website [https://zunaidmullick.vercel.app/](https://zunaidmullick.vercel.app/).
 
 ---
 
 ## Main Navigation Menu
 
-The website's main navigation menu is accessible from all pages and includes the following links:
+The main navigation menu is accessible globally across all public pages:
 
-1. **Home**: [https://nbarkiya.xyz/](https://nbarkiya.xyz/)
-2. **Skills**: [https://nbarkiya.xyz/skills](https://nbarkiya.xyz/skills)
-3. **Projects**: [https://nbarkiya.xyz/projects](https://nbarkiya.xyz/projects)
-4. **Experience**: [https://nbarkiya.xyz/experience](https://nbarkiya.xyz/experience)
-5. **Contributions**: [https://nbarkiya.xyz/contributions](https://nbarkiya.xyz/contributions)
-6. **Contact**: [https://nbarkiya.xyz/contact](https://nbarkiya.xyz/contact)
+1. **Projects**: [`/projects`](https://zunaidmullick.vercel.app/projects) — Filterable showcase of full-stack, backend, and AI projects.
+2. **Experience**: [`/experience`](https://zunaidmullick.vercel.app/experience) — Education timeline and certifications.
+3. **Skills**: [`/skills`](https://zunaidmullick.vercel.app/skills) — Comprehensive tech stack, proficiency ratings, and categorized tools.
+4. **Blogs**: [`/blogs`](https://zunaidmullick.vercel.app/blogs) — Technical articles and engineering writeups powered by Supabase CMS.
+5. **Contact**: [`/contact`](https://zunaidmullick.vercel.app/contact) — Contact form powered by direct SMTP delivery.
 
 ---
 
 ## Detailed Page Structure
 
-### 1. Home
+### 1. Home (`/`)
+- **Hero Section**: Introduction, role title (Software Engineer & Backend Developer), key value proposition, social links, and call-to-action buttons.
+- **Featured Projects**: Highlighting top 3 full-stack projects with live/code links and technology tags.
+- **Featured Skills**: Core proficiencies (Python, Node.js, Express.js, React, MongoDB, Flask).
+- **Contact CTA**: Direct link and quick access to get in touch.
 
-**URL:** [https://nbarkiya.xyz/](https://nbarkiya.xyz/)
+### 2. Projects (`/projects`) & Detail (`/projects/[projectId]`)
+- Interactive category filter (Full Stack, Frontend, Backend, Web Dev, etc.).
+- 10 in-depth projects featuring live previews, tech badges, architectural highlights, and GitHub repository links.
 
-**Sections:**
+### 3. Skills (`/skills`)
+- 17 categorized technologies across languages, frameworks, databases, and developer tools with 1-5 rating metrics.
 
-- **Introduction**: Presents the individual's name and role (e.g., "Full Stack Developer").
-- **Skills Overview**: Highlights key skills with a prompt to view all skills.
-- **Projects Highlights**: Summarizes notable technical projects with links to detailed descriptions.
-- **Experience Highlights**: Summarizes professional work experience with links to detailed descriptions.
-- **Contributions Summary**: Lists recent open-source contributions with links for more information.
+### 4. Experience & Journey (`/experience`)
+- Academic background (B.Tech in CSE at MAKAUT, ISC High School).
+- Professional certifications (Google AI Essentials, Prompt Engineering, IBM Data Science).
 
-### 2. Skills
+### 5. Blogs (`/blogs`) & Single Post (`/blogs/[slug]`)
+- Supabase-backed dynamic CMS rendering markdown with GFM tables and Prism.js syntax highlighting.
 
-**URL:** [https://nbarkiya.xyz/skills](https://nbarkiya.xyz/skills)
+### 6. Contact (`/contact`)
+- React Hook Form + Zod validated form with direct SMTP email delivery via Gmail Nodemailer API.
 
-**Sections:**
-
-- **Technical Skills**: Enumerates various technologies and tools, each accompanied by a brief description.
-
-### 3. Projects
-
-**URL:** [https://nbarkiya.xyz/projects](https://nbarkiya.xyz/projects)
-
-**Sections:**
-
-- **Technical Projects**: Details technical projects with descriptions, technologies used, and links to read more.
-
-### 4. Experience
-
-**URL:** [https://nbarkiya.xyz/experience](https://nbarkiya.xyz/experience)
-
-**Sections:**
-
-- **Professional Experience**: Details work experience with company information, roles, and achievements.
-
-### 5. Contributions
-
-**URL:** [https://nbarkiya.xyz/contributions](https://nbarkiya.xyz/contributions)
-
-**Sections:**
-
-- **Open-Source Contributions**: Lists contributions with descriptions and links to the respective repositories.
-
-### 6. Contact
-
-**URL:** [https://nbarkiya.xyz/contact](https://nbarkiya.xyz/contact)
-
-**Sections:**
-
-- **Contact Form**: Fields for name, email, message, and optional social links.
-- **GitHub Link**: Provides a link to the source code of the website's template.
+### 7. Admin CMS (`/admin`, `/admin/login`, `/admin/create`, `/admin/edit/[id]`)
+- Protected administration panel powered by Supabase Auth and Next.js proxy middleware for creating and managing blog articles.
 
 ---
 
-## Additional Features
+## Features & UX Highlights
 
-- **Theme Toggle**: Allows users to switch between light and dark themes.
-- **Responsive Design**: Ensures optimal viewing across various devices.
+- **Theme Engine**: System-aware Dark/Light mode toggle with persistent state via `next-themes`.
+- **Fluid Micro-Animations**: Smooth page and element transitions powered by Framer Motion.
+- **Responsive Layout**: Designed for mobile, tablet, and desktop viewing.
+- **SEO & Performance**: 100/100 Lighthouse performance metrics, dynamic sitemap, OpenGraph previews, and PWA manifest.

@@ -12,12 +12,9 @@ export const siteConfig = {
     github: "https://github.com/AFK-Assassin",
     linkedin: "https://www.linkedin.com/in/zunaidmullick",
   },
-  ogImage:
-    "https://res.cloudinary.com/dvt5vkfwz/image/upload/v1767384721/naman_portfolio_og_image.png",
-  iconIco:
-    "https://res.cloudinary.com/dbfvcn3f6/image/upload/v1692357384/assets/naman-favicon.ico",
-  logoIcon:
-    "https://res.cloudinary.com/dbfvcn3f6/image/upload/v1692357294/assets/naman-logo.png",
+  ogImage: "https://zunaidmullick.vercel.app/profile-img.png",
+  iconIco: "/favicon.ico",
+  logoIcon: "/logo.png",
   keywords: [
     "Zunaid Mullick",
     "Software Engineer",

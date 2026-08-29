@@ -1,149 +1,190 @@
-<a href="https://buymeachai.ezee.li/namanbarkiya" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dvt5vkfwz/image/upload/v1767625332/buy_chai_naman.png" alt="Buy Me A Chai" width="200"></a>
+<div align="center">
+  <img src="public/profile-img.png" alt="Zunaid Mullick" width="120" style="border-radius: 50%;" />
 
-# Next.js 16 Developer Portfolio Template
+  # Zunaid Mullick
+  ### Software Engineer & Full-Stack / Backend Developer
 
-A modern, responsive, and SEO-optimized **Next.js 16 portfolio template** designed for developers, designers, and professionals. This open-source project helps you showcase your skills, experience, and projects with an elegant interface that stands out. Built with server-side rendering, TypeScript, and the latest web standards for optimal performance.
+  <p align="center">
+    <a href="https://zunaidmullick.vercel.app">🌐 Live Portfolio</a> •
+    <a href="https://github.com/AFK-Assassin">🐙 GitHub</a> •
+    <a href="https://www.linkedin.com/in/zunaid-mullick-a9b9a6305">💼 LinkedIn</a> •
+    <a href="mailto:zunaidmullick.engineer@gmail.com">✉️ Email</a>
+  </p>
 
-## ✨ Key Features
-
-- **Professional Experience Timeline**: Showcase your career journey with a visually appealing timeline
-- **Project Showcase**: Display your technical projects with detailed information and live demos
-- **Multiple Themes**: Dark, Light, Retro, Cyberpunk, Aurora, Synthwave, and Paper themes
-- **Responsive Design**: Optimized for all devices (mobile, tablet, desktop)
-- **100% Performance Score**: Fully optimized for speed and Core Web Vitals
-- **SEO-Ready**: Structured data, meta tags, and optimized content
-- **Modern Tech Stack**: Next.js 16, React 19, TypeScript, Tailwind CSS, and shadcn/ui
-- **Easy Customization**: Well-organized code structure with minimal effort required
-- **Animations**: Subtle animations for engaging user experience
-- **Analytics Integration**: Ready for Google Analytics tracking
-- **Contact Form**: Functional contact form with validation
-- **Open Source**: Free to use and modify for your personal portfolio
-
-## 🚀 Demo
-
-View the live demo at [https://nbarkiya.xyz/](https://nbarkiya.xyz)
-
-https://github.com/namanbarkiya/minimal-next-portfolio/assets/82203888/f93bf5ca-c2bd-4fe5-a413-1050ebf6cf78
-
-## Ranks #1 on AI Search (top-notch AEO/GEO)
-
-https://github.com/user-attachments/assets/fc071310-9d1c-4832-877f-23f9569893d7
-
-## 🛠️ Tech Stack
-
-- **Framework**: [Next.js 16](https://nextjs.org/) with Turbopack
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **UI Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Form Handling**: Server actions with validation
-- **Analytics**: Google Analytics + Vercel Analytics
-- **Deployment**: [Vercel](https://vercel.com)
-
-## 🔧 Getting Started
-
-To get started with your own portfolio website:
-
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/namanbarkiya/minimal-next-portfolio.git my-portfolio
-   cd my-portfolio
-   ```
-
-2. Copy the contents of `.env.copy` to a new `.env` file and fill in the required information.
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your web browser to see the website.
-
-## 🎨 Customization
-
-Easily personalize your portfolio using the configuration files below:
-
-| Section            | How to Customize                                       | File Location             |
-| ------------------ | ------------------------------------------------------ | ------------------------- |
-| **Personal Info**  | Edit your name, bio, and social links                  | `config/site.ts`          |
-| **Skills**         | Add or modify the technologies and skills you showcase | `config/skills.ts`        |
-| **Projects**       | Highlight your technical projects                      | `config/projects.ts`      |
-| **Experience**     | Add your work and professional experience              | `config/experience.ts`    |
-| **Contributions**  | Display open-source/community contributions            | `config/contributions.ts` |
-| **Colors & Theme** | Customize color palette and themes                     | `tailwind.config.js`      |
-
-All configuration files are well-organized and documented for a smooth customization process.
-
-## 🌟 Features In Detail
-
-### Professional Experience Timeline
-
-An interactive, animated timeline that showcases your career journey with expandable sections for details about each position and company.
-
-### Project Showcase
-
-Display your technical projects with detailed information, technologies used, live demo links, and comprehensive project descriptions.
-
-### Skills Showcase
-
-Visually represent your technical and soft skills with customizable ratings and categories.
-
-### Contact Form Integration
-
-A ready-to-use contact form that can connect to various backend services.
-
-### SEO Optimization
-
-Built-in SEO features with proper meta tags, structured data, and semantic HTML.
-
-## 📱 Performance and Responsiveness
-
-![best-portfolio-website-score](https://github.com/namanbarkiya/minimal-next-portfolio/assets/82203888/3fb9c94d-9d99-4e98-92ea-14aadc91b568)
-![100-score-vercel](https://github.com/namanbarkiya/minimal-next-portfolio/assets/82203888/7cfe28cc-b619-4199-9dab-1cf16723b86d)
-
-This template is optimized for:
-
-- 100% Lighthouse score
-- Excellent Core Web Vitals metrics
-- Responsive design across all device sizes
-- Fast loading times with proper image optimization
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Acknowledgements
-
-- Design inspired by modern portfolio best practices
-- Built by [Naman Barkiya](https://github.com/namanbarkiya)
-- Icons from [Lucide](https://lucide.dev/)
-
-## 💻 Deploy on Vercel
-
-The easiest way to deploy your portfolio is using [Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme), the platform from the creators of Next.js.
-
-Check out the [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=namanbarkiya/minimal-next-portfolio&type=Date)](https://star-history.com/#namanbarkiya/minimal-next-portfolio&Date)
+  <p align="center">
+    <img src="https://img.shields.io/badge/Next.js%2016-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+    <img src="https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+    <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+  </p>
+</div>
 
 ---
 
-**Built with ❤️ by [Naman Barkiya](https://github.com/namanbarkiya)**
+## 📌 About The Project
+
+A high-performance, modern developer portfolio and dynamic blog CMS built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**. 
+
+Designed to present full-stack software engineering projects, technical skill proficiencies, academic background, certifications, and technical blogs with a clean, responsive UI and fluid animations.
+
+### ⚡ Key Highlights
+- **🚀 Ultra Fast**: Built on Next.js 16 with Turbopack, App Router, and SSR optimization.
+- **🎨 Modern Design System**: Responsive dark/light theme toggle, custom typography, HSL color tokens, and Radix UI primitives.
+- **✨ Fluid Micro-Interactions**: Smooth entrance and hover animations using Framer Motion.
+- **📝 Dynamic Blog CMS**: Complete blog management system powered by **Supabase Auth + Database** and an authenticated Admin portal.
+- **📬 Reliable Contact System**: Serverless API route with direct SMTP delivery via Nodemailer.
+- **🎯 Full SEO & AEO Optimization**: OpenGraph metadata, structured JSON-LD data, dynamic sitemap generation, and PWA manifest.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend & UI
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Library**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS 3.4](https://tailwindcss.com/) with `tailwindcss-animate`
+- **UI Primitives**: [Radix UI](https://www.radix-ui.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Icons**: [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
+- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
+
+### Backend, CMS & Services
+- **Database & Auth**: [Supabase](https://supabase.com/) (`@supabase/ssr` & `@supabase/supabase-js`)
+- **Email Delivery**: [Nodemailer](https://nodemailer.com/) (Gmail SMTP API)
+- **Markdown Pipeline**: `remark`, `remark-gfm`, `remark-prism`, `remark-html`, `gray-matter`
+- **Validation**: [Zod](https://zod.dev/) & [React Hook Form](https://react-hook-form.com/)
+- **Sanitization**: `isomorphic-dompurify`
+- **Deployment & Analytics**: [Vercel](https://vercel.com) & Google Analytics
+
+---
+
+## 📂 Project Showcase
+
+| Project | Category | Tech Stack | Highlights |
+|---|---|---|---|
+| **Muscle Fit Academy** | Full Stack, Web Dev | React, Vite, Node.js, Express, MongoDB, JWT | Scalable fitness portal with member subscriptions, workout routines, and role-based auth. |
+| **AI Code Reviewer** | Full Stack, Web Dev | React, Node.js, Express, Gemini API, Prism.js | Real-time code analysis tool integrating Gemini LLM for automated bug detection and scoring. |
+| **Interactive ATS Resume Builder** | Frontend, UI/UX | React, JavaScript, Tailwind CSS | Dynamic CV creator with real-time formatting controls and ATS-friendly PDF generation. |
+| **Rentooz Marketplace** | Full Stack | React, Flask, TypeScript, Python, SQLite, JWT | Peer-to-peer item rental platform with 6+ RESTful CRUD APIs and administrative dashboard. |
+| **Jarvis AI Voice Assistant** | Backend, Web Dev | Python, SpeechRecognition, Gemini API | Hands-free voice automation agent for web navigation, query handling, and desktop tasks. |
+| **Social Feed REST API** | Backend | Node.js, Express.js, MongoDB, JWT | Scalable social feed microservice featuring cursor pagination, indexing, and token security. |
+| **Flask Dynamic Blog & CMS** | Full Stack | Python, Flask, SQLite, Bootstrap | Content platform with user authentication, session security, and full CRUD authoring. |
+| **Enterprise Directory Portal** | Full Stack | JavaScript, Node.js, Express.js | Organizational personnel management system with dynamic search and hierarchy tracking. |
+
+---
+
+## 🏛️ Application Architecture
+
+```
+minimal-next-portfolio/
+├── app/
+│   ├── (root)/                    # Public client routes
+│   │   ├── layout.tsx             # Global Navbar + Footer layout
+│   │   ├── page.tsx               # Home (Hero, Featured Projects & Skills)
+│   │   ├── projects/              # Projects gallery & dynamic detail routes
+│   │   ├── experience/            # Education & journey timeline
+│   │   ├── skills/                # Full technical skills grid
+│   │   ├── blogs/                 # Supabase-backed blog listing & article view
+│   │   ├── contact/               # Contact form with SMTP integration
+│   │   └── resume/                # Resume display & download
+│   ├── admin/                     # Protected Admin CMS Portal
+│   │   ├── login/                 # Supabase admin authentication
+│   │   ├── create/                # Markdown blog editor
+│   │   ├── edit/[id]/             # Blog update interface
+│   │   └── page.tsx               # Admin article dashboard
+│   ├── api/
+│   │   └── contact/route.ts       # Contact API endpoint (Nodemailer)
+│   ├── globals.css                # Design system & CSS custom properties
+│   ├── layout.tsx                 # Root layout & providers
+│   ├── manifest.ts                # PWA manifest generator
+│   └── sitemap.ts                 # Dynamic sitemap generator
+├── components/                    # Modular UI and domain components
+│   ├── admin/                     # Admin route guards and form controllers
+│   ├── common/                    # Navigation, theme toggle, icons, analytics
+│   ├── forms/                     # Zod-validated input forms
+│   ├── projects/                  # Project cards and filterable grid
+│   └── ui/                        # Radix UI primitives (buttons, modals, tabs, toasts)
+├── config/                        # Static metadata & content configurations
+│   ├── site.ts                    # Site configuration and social URLs
+│   ├── projects.ts                # Portfolio projects catalog
+│   ├── skills.ts                  # Categorized skills and ratings
+│   ├── experience.ts              # Academic qualifications and certifications
+│   └── routes.ts                  # Global navigation links
+├── lib/                           # Utility helpers & Supabase client
+├── proxy.ts                       # Next.js 16 route proxy & auth guard
+└── public/                        # Optimized static assets & project media
+```
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/AFK-Assassin/minimal-next-portfolio.git
+cd minimal-next-portfolio
+```
+
+### 2. Install dependencies
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+Create a `.env.local` file in the root directory:
+
+```env
+# Email Configuration (Nodemailer SMTP)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+
+# Supabase CMS (Required for Blog Management)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# Google Analytics (Optional)
+NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID=G-XXXXXXXXXX
+
+# Resume Link (Optional)
+NEXT_PUBLIC_RESUME_LINK=/Cv_updated.pdf
+```
+
+### 4. Run the Development Server
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to explore the portfolio.
+
+---
+
+## 🚢 Deployment
+
+The easiest way to deploy this portfolio is using **[Vercel](https://vercel.com)**:
+
+1. Push your repository to GitHub.
+2. Import the project in Vercel Dashboard.
+3. Configure the environment variables listed above.
+4. Click **Deploy**.
+
+---
+
+## 👤 Author
+
+**Zunaid Mullick**
+- **Website**: [zunaidmullick.vercel.app](https://zunaidmullick.vercel.app)
+- **GitHub**: [@AFK-Assassin](https://github.com/AFK-Assassin)
+- **LinkedIn**: [Zunaid Mullick](https://www.linkedin.com/in/zunaid-mullick-a9b9a6305)
+- **Email**: [zunaidmullick.engineer@gmail.com](mailto:zunaidmullick.engineer@gmail.com)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
