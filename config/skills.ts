@@ -9,150 +9,121 @@ export interface skillsInterface {
 
 export const skillsUnsorted: skillsInterface[] = [
   {
-    name: "Next.js",
+    name: "Python",
     description:
-      "Effortlessly build dynamic apps with routing, layouts, loading UI, and API routes.",
+      "Powerful language for backend engineering, RESTful APIs, and AI integrations.",
     rating: 5,
-    icon: Icons.nextjs,
+    icon: Icons.python,
   },
   {
-    name: "React",
+    name: "JavaScript",
     description:
-      "Craft interactive user interfaces using components, state, props, and virtual DOM.",
-    rating: 5,
-    icon: Icons.react,
-  },
-  {
-    name: "GraphQL",
-    description:
-      "Fetch data precisely with a powerful query language for APIs and runtime execution.",
-    rating: 4,
-    icon: Icons.graphql,
-  },
-  {
-    name: "Nest.js",
-    description:
-      "Create scalable and modular applications with a progressive Node.js framework.",
-    rating: 4,
-    icon: Icons.nestjs,
-  },
-  {
-    name: "express.js",
-    description:
-      "Build web applications and APIs quickly using a fast, unopinionated Node.js framework.",
-    rating: 5,
-    icon: Icons.express,
-  },
-  {
-    name: "Node.js",
-    description:
-      "Run JavaScript on the server side, enabling dynamic and responsive applications.",
-    rating: 5,
-    icon: Icons.nodejs,
-  },
-  {
-    name: "MongoDB",
-    description:
-      "Store and retrieve data seamlessly with a flexible and scalable NoSQL database.",
-    rating: 5,
-    icon: Icons.mongodb,
-  },
-  {
-    name: "Typescript",
-    description:
-      "Enhance JavaScript with static types, making code more understandable and reliable.",
-    rating: 5,
-    icon: Icons.typescript,
-  },
-  {
-    name: "Javascript",
-    description:
-      "Create interactive and dynamic web experiences with the versatile scripting language.",
+      "Core language for interactive full-stack web applications and dynamic client UI.",
     rating: 5,
     icon: Icons.javascript,
   },
   {
+    name: "React",
+    description:
+      "Building dynamic, component-driven user interfaces with state and routing.",
+    rating: 5,
+    icon: Icons.react,
+  },
+  {
+    name: "Node.js",
+    description:
+      "Asynchronous server-side runtime for building scalable network applications.",
+    rating: 5,
+    icon: Icons.nodejs,
+  },
+  {
+    name: "Express.js",
+    description:
+      "Fast, minimalist web framework for building secure REST APIs and microservices.",
+    rating: 5,
+    icon: Icons.express,
+  },
+  {
+    name: "Flask",
+    description:
+      "Lightweight Python web framework for scalable backends and RESTful API endpoints.",
+    rating: 5,
+    icon: Icons.flask,
+  },
+  {
+    name: "MongoDB",
+    description:
+      "Document-oriented NoSQL database for flexible data modeling and fast queries.",
+    rating: 5,
+    icon: Icons.mongodb,
+  },
+  {
+    name: "SQLite",
+    description:
+      "Self-contained, serverless relational SQL database engine.",
+    rating: 4,
+    icon: Icons.sqlite,
+  },
+  {
+    name: "Tailwind CSS",
+    description:
+      "Utility-first CSS framework for rapid UI development and custom styling.",
+    rating: 5,
+    icon: Icons.tailwindcss,
+  },
+  {
+    name: "Vite",
+    description:
+      "Next-generation frontend tool for lightning-fast build and development server setup.",
+    rating: 5,
+    icon: Icons.vite,
+  },
+  {
     name: "HTML 5",
     description:
-      "Structure web content beautifully with the latest version of HyperText Markup Language.",
-    rating: 4,
+      "Semantic markup language for structuring clean, accessible web content.",
+    rating: 5,
     icon: Icons.html5,
   },
   {
     name: "CSS 3",
     description:
-      "Style web pages creatively with the latest iteration of Cascading Style Sheets.",
-    rating: 4,
-    icon: Icons.css3,
-  },
-  {
-    name: "React Native",
-    description:
-      "Develop cross-platform mobile apps using React for consistent and engaging experiences.",
-    rating: 4,
-    icon: Icons.react,
-  },
-  {
-    name: "Angular",
-    description:
-      "Build dynamic web apps with a TypeScript-based open-source framework by Google.",
-    rating: 3,
-    icon: Icons.angular,
-  },
-  {
-    name: "Redux",
-    description:
-      "Manage app state effectively using a predictable and centralized state container.",
-    rating: 4,
-    icon: Icons.redux,
-  },
-  {
-    name: "Socket.io",
-    description:
-      "Enable real-time, bidirectional communication between clients and servers effortlessly.",
-    rating: 3,
-    icon: Icons.socketio,
-  },
-  {
-    name: "Material UI",
-    description:
-      "Create stunning and responsive UIs with a popular React UI framework.",
-    rating: 4,
-    icon: Icons.mui,
-  },
-
-  {
-    name: "Tailwind CSS",
-    description:
-      "Design beautiful, modern websites faster with a utility-first CSS framework.",
+      "Modern styling, flexbox/grid layouts, and responsive CSS design.",
     rating: 5,
-    icon: Icons.tailwindcss,
-  },
-  {
-    name: "AWS",
-    description:
-      "Utilize Amazon Web Services to build and deploy scalable, reliable, and secure applications.",
-    rating: 3,
-    icon: Icons.amazonaws,
+    icon: Icons.css3,
   },
   {
     name: "Bootstrap",
     description:
-      "Quickly create responsive and appealing web designs using a popular CSS framework.",
-    rating: 2,
+      "Popular CSS framework for building responsive, mobile-first websites.",
+    rating: 4,
     icon: Icons.bootstrap,
   },
   {
-    name: "MySQL",
+    name: "Git & GitHub",
     description:
-      "Manage and organize relational databases efficiently for data-driven applications.",
-    rating: 2,
-    icon: Icons.mysql,
+      "Version control system and code repository management for modern software.",
+    rating: 5,
+    icon: Icons.git,
+  },
+  {
+    name: "Postman",
+    description:
+      "API platform for designing, testing, and documenting RESTful web services.",
+    rating: 5,
+    icon: Icons.postman,
+  },
+  {
+    name: "VS Code",
+    description:
+      "Feature-packed source-code editor optimized for full-stack web development.",
+    rating: 5,
+    icon: Icons.vscode,
   },
   {
     name: "Netlify",
     description:
-      "Manage and organize relational databases efficiently for data-driven applications.",
+      "Platform for automated web deployment, CI/CD, and serverless hosting.",
     rating: 4,
     icon: Icons.netlify,
   },
@@ -163,3 +134,4 @@ export const skills = skillsUnsorted
   .sort((a, b) => b.rating - a.rating);
 
 export const featuredSkills = skills.slice(0, 6);
+

@@ -4,109 +4,139 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 
+import { remark } from "remark";
+import remarkGfm from "remark-gfm";
+import remarkHtml from "remark-html";
+import DOMPurify from "isomorphic-dompurify";
+
 import { AnimatedSection } from "@/components/common/animated-section";
 import { AnimatedText } from "@/components/common/animated-text";
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
 import { Icons } from "@/components/common/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { getAllBlogSlugs, getBlogPost } from "@/lib/blogs";
+import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const revalidate = 60; // Revalidate every 60 seconds
+
 export async function generateStaticParams() {
-  const slugs = getAllBlogSlugs();
-  return slugs.map((slug) => ({ slug }));
+  const { data } = await supabase.from('blogs').select('slug').eq('published', true);
+  return (data || []).map((blog) => ({ slug: blog.slug }));
+}
+
+async function getPostFromSupabase(slug: string) {
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .eq('slug', slug)
+    .eq('published', true)
+    .single();
+
+  if (error || !data) return null;
+
+  const processed = await remark()
+    .use(remarkGfm)
+    .use(remarkHtml, { sanitize: false })
+    .process(data.content);
+
+  const rawHtml = processed.toString();
+  const cleanHtml = DOMPurify.sanitize(rawHtml);
+
+  return {
+    ...data,
+    contentHtml: cleanHtml
+  };
 }
 
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  try {
-    const post = await getBlogPost(slug);
-    const ogImage = post.coverImage
-      ? `${siteConfig.url}${post.coverImage}`
-      : siteConfig.ogImage;
-
-    return {
-      title: post.title,
-      description: post.description,
-      authors: [{ name: siteConfig.authorName, url: siteConfig.url }],
-      keywords: post.tags,
-      alternates: {
-        canonical: `${siteConfig.url}/blogs/${slug}`,
-      },
-      openGraph: {
-        title: post.title,
-        description: post.description,
-        url: `${siteConfig.url}/blogs/${slug}`,
-        siteName: siteConfig.name,
-        type: "article",
-        publishedTime: post.date,
-        modifiedTime: post.date,
-        authors: [siteConfig.authorName],
-        tags: post.tags,
-        images: [
-          {
-            url: ogImage,
-            width: 1200,
-            height: 630,
-            alt: post.title,
-          },
-        ],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: post.title,
-        description: post.description,
-        images: [ogImage],
-        creator: `@${siteConfig.username}`,
-      },
-      robots: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large" as const,
-        "max-snippet": -1,
-      },
-    };
-  } catch {
+  const post = await getPostFromSupabase(slug);
+  
+  if (!post) {
     return { title: "Blog Post Not Found" };
   }
+
+  const ogImage = post.cover_image
+    ? (post.cover_image.startsWith('http') ? post.cover_image : `${siteConfig.url}${post.cover_image}`)
+    : siteConfig.ogImage;
+
+  return {
+    title: post.title,
+    description: post.excerpt || "",
+    authors: [{ name: siteConfig.authorName, url: siteConfig.url }],
+    keywords: post.tags || [],
+    alternates: {
+      canonical: `${siteConfig.url}/blogs/${slug}`,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt || "",
+      url: `${siteConfig.url}/blogs/${slug}`,
+      siteName: siteConfig.name,
+      type: "article",
+      publishedTime: new Date(post.created_at).toISOString(),
+      modifiedTime: new Date(post.updated_at).toISOString(),
+      authors: [siteConfig.authorName],
+      tags: post.tags || [],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt || "",
+      images: [ogImage],
+      creator: `@${siteConfig.username}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large" as const,
+      "max-snippet": -1,
+    },
+  };
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
 
-  let post;
-  try {
-    post = await getBlogPost(slug);
-  } catch {
+  const post = await getPostFromSupabase(slug);
+  
+  if (!post) {
     notFound();
   }
 
-  const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
+  const formattedDate = new Date(post.created_at).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
   });
 
-  const isoDate = new Date(post.date).toISOString();
-  const ogImage = post.coverImage
-    ? `${siteConfig.url}${post.coverImage}`
+  const isoDate = new Date(post.created_at).toISOString();
+  const ogImage = post.cover_image
+    ? (post.cover_image.startsWith('http') ? post.cover_image : `${siteConfig.url}${post.cover_image}`)
     : siteConfig.ogImage;
 
-  // BlogPosting JSON-LD — the single most important schema for article SEO
   const blogPostSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: post.excerpt || "",
     datePublished: isoDate,
-    dateModified: isoDate,
+    dateModified: new Date(post.updated_at).toISOString(),
     author: {
       "@type": "Person",
       name: siteConfig.authorName,
@@ -124,10 +154,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       "@id": `${siteConfig.url}/blogs/${slug}`,
     },
     image: ogImage,
-    keywords: post.tags.join(", "),
+    keywords: (post.tags || []).join(", "),
     wordCount: post.contentHtml.replace(/<[^>]*>/g, "").split(/\s+/).length,
-    ...(post.readingTime && {
-      timeRequired: `PT${post.readingTime}M`,
+    ...(post.reading_time && {
+      timeRequired: `PT${post.reading_time}M`,
     }),
     inLanguage: "en-US",
     isPartOf: {
@@ -137,7 +167,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     },
   };
 
-  // BreadcrumbList for post hierarchy
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -177,7 +206,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        {/* Breadcrumb nav (visible, accessible) */}
         <AnimatedText delay={0}>
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -213,12 +241,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </nav>
         </AnimatedText>
 
-        {/* Header */}
         <AnimatedSection direction="up">
           <header className="mb-8">
-            {/* Tags as keywords */}
             <div className="flex flex-wrap gap-2 mb-4">
-              {post.tags.map((tag) => (
+              {(post.tags || []).map((tag: string) => (
                 <span
                   key={tag}
                   className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary border border-primary/20"
@@ -228,17 +254,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </div>
 
-            {/* H1 title — single h1 per page */}
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl leading-tight text-foreground mb-4">
               {post.title}
             </h1>
 
-            {/* Description as lead paragraph */}
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              {post.description}
+              {post.excerpt}
             </p>
 
-            {/* Author + date + reading time */}
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground pb-6 border-b border-border">
               <address className="flex items-center gap-1.5 not-italic">
                 <Icons.user className="w-4 h-4" />
@@ -254,22 +277,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Icons.calendar className="w-4 h-4" />
                 {formattedDate}
               </time>
-              {post.readingTime && (
+              {post.reading_time && (
                 <span className="flex items-center gap-1.5">
                   <Icons.clock className="w-4 h-4" />
-                  {post.readingTime} min read
+                  {post.reading_time}
                 </span>
               )}
             </div>
           </header>
         </AnimatedSection>
 
-        {/* Cover image (if exists) */}
-        {post.coverImage && (
+        {post.cover_image && (
           <AnimatedSection direction="up" delay={0.05}>
             <figure className="mb-10">
               <Image
-                src={post.coverImage}
+                src={post.cover_image}
                 alt={post.title}
                 width={768}
                 height={400}
@@ -280,7 +302,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </AnimatedSection>
         )}
 
-        {/* Markdown content wrapped in semantic section */}
         <AnimatedSection direction="up" delay={0.1}>
           <section
             className="blog-content"
@@ -288,7 +309,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           />
         </AnimatedSection>
 
-        {/* Footer nav */}
         <AnimatedSection
           direction="up"
           delay={0.15}

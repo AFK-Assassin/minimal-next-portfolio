@@ -4,6 +4,7 @@ export type ValidSkills =
   | "GraphQL"
   | "Nest.js"
   | "express.js"
+  | "Express.js"
   | "Node.js"
   | "MongoDB"
   | "Typescript"
@@ -56,11 +57,24 @@ export type ValidSkills =
   | "Flutter"
   | "Dart"
   | "Flask"
-  | "Django"
-  | "FastAPI"
   | "SQL"
+  | "SQLite"
   | "NoSQL"
-  | "Framer Motion";
+  | "Framer Motion"
+  | "Vite"
+  | "RESTful APIs"
+  | "JWT Authentication"
+  | "JWT"
+  | "MVC Architecture"
+  | "MVC"
+  | "Postman"
+  | "VS Code"
+  | "GitHub"
+  | "Gemini API"
+  | "Prism.js"
+  | "LLM Applications"
+  | "Full-Stack Development"
+  | "API Integration";
 
 export type ValidCategory =
   | "Full Stack"
@@ -79,6 +93,5 @@ export type ValidPages =
   | "projects"
   | "experience"
   | "contact"
-  | "contributions"
   | "resume"
   | "blogs";

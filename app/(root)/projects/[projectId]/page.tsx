@@ -10,7 +10,7 @@ import CustomTooltip from "@/components/ui/custom-tooltip";
 import { Projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 import { cn, formatDateFromObj } from "@/lib/utils";
-import profileImg from "@/public/profile-img.jpg";
+import profileImg from "@/public/profile-img.png";
 
 interface ProjectPageProps {
   params: Promise<{
@@ -18,7 +18,7 @@ interface ProjectPageProps {
   }>;
 }
 
-const githubUsername = "namanbarkiya";
+const githubUsername = siteConfig.username;
 
 export default async function Project({ params }: ProjectPageProps) {
   const { projectId } = await params;
@@ -50,14 +50,14 @@ export default async function Project({ params }: ProjectPageProps) {
           {project.companyName}
           <div className="flex items-center">
             {project.githubLink && (
-              <CustomTooltip text="Link to the source code.">
+              <CustomTooltip text="Link to the source code on GitHub.">
                 <Link href={project.githubLink} target="_blank">
                   <Icons.gitHub className="w-6 ml-4 text-muted-foreground hover:text-foreground" />
                 </Link>
               </CustomTooltip>
             )}
             {project.websiteLink && (
-              <CustomTooltip text="Please note that some project links may be temporarily unavailable.">
+              <CustomTooltip text="Visit live deployment website.">
                 <Link href={project.websiteLink} target="_blank">
                   <Icons.externalLink className="w-6 ml-4 text-muted-foreground hover:text-foreground " />
                 </Link>
@@ -69,18 +69,19 @@ export default async function Project({ params }: ProjectPageProps) {
         <div className="mt-4 flex space-x-4">
           <Link
             href={siteConfig.links.github}
+            target="_blank"
             className="flex items-center space-x-2 text-sm"
           >
             <Image
               src={profileImg}
-              alt={"naman"}
+              alt={siteConfig.authorName}
               width={42}
               height={42}
-              className="rounded-full bg-background"
+              className="rounded-full bg-background border"
             />
 
             <div className="flex-1 text-left leading-tight">
-              <p className="font-medium">{"Naman Barkiya"}</p>
+              <p className="font-medium">{siteConfig.authorName}</p>
               <p className="text-[12px] text-muted-foreground">
                 @{siteConfig.username}
               </p>

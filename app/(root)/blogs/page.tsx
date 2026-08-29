@@ -6,7 +6,7 @@ import { AnimatedSection } from "@/components/common/animated-section";
 import PageContainer from "@/components/common/page-container";
 import { pagesConfig } from "@/config/pages";
 import { siteConfig } from "@/config/site";
-import { getAllBlogsMeta } from "@/lib/blogs";
+import { supabase } from "@/lib/supabase";
 
 export const metadata: Metadata = {
   title: pagesConfig.blogs.metadata.title,
@@ -38,8 +38,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogsPage() {
-  const blogs = getAllBlogsMeta();
+export const revalidate = 60; // Revalidate every 60 seconds
+
+export default async function BlogsPage() {
+  const { data: blogsData, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .eq('published', true)
+    .order('created_at', { ascending: false });
+
+  const blogs = (blogsData || []).map((b) => ({
+    title: b.title,
+    slug: b.slug,
+    description: b.excerpt || "",
+    date: new Date(b.created_at).toISOString(),
+    readingTime: b.reading_time || "5 min read",
+    tags: b.tags || [],
+    coverImage: b.cover_image,
+  }));
 
   // CollectionPage + Blog JSON-LD for the listing page
   const blogListSchema = {
@@ -80,7 +96,7 @@ export default function BlogsPage() {
         },
         keywords: blog.tags.join(", "),
         ...(blog.coverImage && {
-          image: `${siteConfig.url}${blog.coverImage}`,
+          image: blog.coverImage.startsWith('http') ? blog.coverImage : `${siteConfig.url}${blog.coverImage}`,
         }),
       })),
     },

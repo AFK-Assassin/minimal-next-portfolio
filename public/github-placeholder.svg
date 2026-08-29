@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0D1117"/>
+  <rect x="1" y="1" width="798" height="448" stroke="#30363D" stroke-width="2" rx="12"/>
+  
+  <!-- Subtle Background Grid Pattern -->
+  <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800" stroke="#161B22" stroke-width="1"/>
+  <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450" stroke="#161B22" stroke-width="1"/>
+  
+  <!-- Glowing Hexagon Badge -->
+  <polygon points="400,105 460,140 460,210 400,245 340,210 340,140" fill="#161B22" stroke="#58A6FF" stroke-width="3"/>
+  
+  <!-- GitHub Octocat Icon -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M400 135C375.15 135 355 155.15 355 180C355 199.88 367.89 216.74 385.77 222.68C388.02 223.1 388.84 221.7 388.84 220.51C388.84 219.45 388.8 216.63 388.78 212.89C376.27 215.61 373.63 206.87 373.63 206.87C371.58 201.67 368.63 200.28 368.63 200.28C364.55 197.49 368.94 197.55 368.94 197.55C373.45 197.87 375.82 202.18 375.82 202.18C379.83 209.05 386.34 207.07 388.9 205.92C389.31 203.01 390.47 201.03 391.76 199.9C381.77 198.77 371.27 194.91 371.27 177.67C371.27 172.76 373.03 168.74 375.92 165.59C375.46 164.45 373.91 159.88 376.36 153.7C376.36 153.7 380.14 152.49 388.74 158.33C392.33 157.33 396.18 156.83 400 156.81C403.82 156.83 407.67 157.33 411.27 158.33C419.86 152.49 423.63 153.7 423.63 153.7C426.09 159.88 424.54 164.45 424.08 165.59C426.98 168.74 428.72 172.75 428.72 177.67C428.72 194.96 418.2 198.75 408.18 199.86C409.79 201.25 411.23 204 411.23 208.22C411.23 214.25 411.17 219.12 411.17 220.51C411.17 221.71 411.98 223.12 414.26 222.68C432.12 216.72 445 199.87 445 180C445 155.15 424.85 135 400 135Z" fill="#F0F6FC"/>
+  
+  <!-- Text Elements -->
+  <text x="400" y="290" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F0F6FC" text-anchor="middle" letter-spacing="0.5">GitHub Repository</text>
+  <text x="400" y="322" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#8B949E" text-anchor="middle">Open Source Codebase &amp; Architecture</text>
+</svg>
